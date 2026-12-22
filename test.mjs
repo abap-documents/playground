@@ -15,3 +15,13 @@ test('sample downloads and previews are present', () => {
     assert.ok(readFileSync('public/files/' + file).length > 100);
   }
 });
+
+test('deployed source links match workflow inputs', () => {
+  const versions=JSON.parse(readFileSync('.github/upstream.json'));
+  const deploy=readFileSync('.github/workflows/deploy.yml','utf8');
+  const app=readFileSync('public/app.mjs','utf8');
+  for(const [repo,commit] of Object.entries(versions)){
+    assert.ok(app.includes('/'+repo+'/blob/'+commit+'/src/'));
+    assert.ok(deploy.includes('ref: '+commit));
+  }
+});
