@@ -4,3 +4,7 @@
 
 /test-results
 /playwright-report
+
+/samples
+/public/examples.mjs
+/public/notices.txt

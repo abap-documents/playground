@@ -9,35 +9,75 @@ const files = [
   ['SVG','Quarterly revenue','chart','chart-svg.svg','chart-svg.svg'],
   ['XML','E-invoice','einv','einv.xml']
 ];
-let active, url, revision = 0;
+let active, url, imageURL, revision = 0;
+const parties = get('parties');
+let queue = Promise.resolve();
+const types = {PDF:'application/pdf',Word:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',ZPL:'text/plain',SVG:'image/svg+xml',XML:'application/xml'};
 const literal = value => '`' + value.replaceAll('`','``') + '`';
 async function update() {
   const request = ++revision;
   const [type,title,topic,file,image] = active;
+  if (imageURL) URL.revokeObjectURL(imageURL);
+  parties.hidden = !file;
   if (url) URL.revokeObjectURL(url);
   const link = get('download');
   link.hidden = true;
   get('paper').replaceChildren();
   form.hidden = Boolean(file);
   get('heading').textContent = title;
-  get('mode').textContent = file ? 'Generated sample' : 'Live · transpiled ABAP';
+  get('mode').textContent = 'Live · transpiled ABAP';
   get('status').textContent = 'Loading…';
-  let preview;
+  let preview, validation;
   if (file) {
     const name = 'zabapdoc_cl_adoc_smp_' + topic;
     get('source').href = 'https://github.com/abap-documents/samples/blob/6882626638b9c37581a92340ab48d7d4c6a38f11/src/' + name + '.clas.abap';
     get('code').textContent = 'DATA(result) = ' + name + '=>' + (type === 'SVG' ? 'svg' : 'run') + '( ).';
-    link.href = 'files/' + file;
+    const input = parties.elements.values.value.trim();
+    const match = /^DATA\(seller\)\s*=\s*`([^`\r\n]{1,22})`\.\s*DATA\(buyer\)\s*=\s*`([^`\r\n]{1,22})`\.$/i.exec(input);
+    if (!match || !match[1].trim() || !match[2].trim()) {
+      get('status').textContent = 'Keep both DATA lines and enter two names of 1–22 characters.';
+      return;
+    }
+    const {generate} = await import('./examples.mjs');
+    if (request !== revision) return;
+    const job = queue.then(() => generate(topic,match[1],match[2]));
+    queue = job.catch(() => {});
+    const result = await job;
+    if (request !== revision) return;
+    link.href = url = URL.createObjectURL(new Blob([result.bytes],{type:types[type]}));
     link.download = file;
-    if (image) {
+    if (type === 'PDF') {
+      preview = document.createElement('iframe');
+      preview.title = title;
+      preview.src = url;
+      preview.style.height = '70vh';
+    } else if (type === 'ZPL' || type === 'SVG') {
       preview = document.createElement('img');
-      preview.src = 'files/' + image;
+      preview.src = imageURL = URL.createObjectURL(new Blob([result.preview],{type:'image/svg+xml'}));
       preview.alt = title;
+    } else if (type === 'Word') {
+      preview = document.createElement('div');
+      preview.className = 'word';
+      const xml = new DOMParser().parseFromString(result.preview,'application/xml');
+      const ns = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+      for (const child of xml.getElementsByTagNameNS(ns,'body')[0].children) {
+        if (child.localName === 'tbl') {
+          const table = document.createElement('table');
+          for (const row of child.getElementsByTagNameNS(ns,'tr')) {
+            const tr = table.insertRow();
+            for (const cell of row.getElementsByTagNameNS(ns,'tc')) tr.insertCell().textContent = cell.textContent;
+          }
+          preview.append(table);
+        } else if(child.localName === 'p') {
+          const paragraph = document.createElement('p');
+          paragraph.textContent = Array.from(child.getElementsByTagNameNS(ns,'t'), t=>t.textContent).join(' ');
+          preview.append(paragraph);
+        }
+      }
     } else {
       preview = document.createElement('pre');
-      const response = await fetch(link.href);
-      if (!response.ok) throw Error();
-      preview.textContent = await response.text();
+      validation = 'ABAP checks · ' + result.findings.length + ' findings';
+      preview.textContent = [...result.findings,result.preview].join('\n');
     }
   } else {
     const data = Object.fromEntries(new FormData(form));
@@ -65,7 +105,7 @@ async function update() {
   get('paper').replaceChildren(preview);
   link.hidden = false;
   link.textContent = 'Download ' + type;
-  get('status').textContent = ['PDF','Word'].includes(type) ? 'First page' : 'Preview';
+  get('status').textContent = validation || (type === 'Word' ? 'Content preview' : 'Preview');
 }
 function refresh() {
   update().catch(() => { get('status').textContent = 'Could not load preview. Try again.'; });
@@ -80,6 +120,9 @@ for (const item of files) {
   };
   document.querySelector('nav').append(button);
 }
+parties.onsubmit = event => {event.preventDefault();refresh();};
+parties.onreset = () => setTimeout(refresh,0);
+parties.oninput = () => {revision++;get('download').hidden=true;get('status').textContent='Run to apply changes';};
 form.oninput = refresh;
 form.onreset = () => setTimeout(refresh,0);
 form.onsubmit = event => event.preventDefault();

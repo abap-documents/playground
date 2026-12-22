@@ -34,6 +34,14 @@ jobs:
           persist-credentials: false
       - run: npm ci && npm run auto_transpile
         working-directory: html
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: abap-documents/samples
+          ref: 6882626638b9c37581a92340ab48d7d4c6a38f11
+          path: samples
+          persist-credentials: false
+      - run: npm ci && npm run auto_transpile
+        working-directory: samples
       - run: npm run build && npm test
       - run: npx playwright install --with-deps chromium --only-shell
       - run: npx playwright test
