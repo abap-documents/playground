@@ -1,0 +1,13 @@
+{
+  "private": true,
+  "scripts": {
+    "build": "esbuild runtime.mjs --bundle --platform=browser --format=esm --minify --keep-names --outfile=public/runtime.mjs && node build-examples.mjs",
+    "test": "node --test test.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "buffer": "6.0.3",
+    "esbuild": "0.25.12",
+    "fflate": "0.8.4"
+  }
+}

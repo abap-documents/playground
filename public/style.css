@@ -1,0 +1,34 @@
+*{box-sizing:border-box}
+body{margin:0;color:#282329;background:#fbfaf8;font:16px/1.5 system-ui,sans-serif}
+header,main{max-width:1280px;margin:auto;padding:20px 4%}
+header,aside>div:first-child,form div,nav{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{border-bottom:1px solid #dedada}
+a,small{color:#993344;font-weight:600}
+a{text-underline-offset:4px}
+h1{font-size:clamp(30px,5vw,52px);letter-spacing:-.05em;margin:12px 0 0}
+h2{font-size:23px;margin:6px 0 20px}
+p,footer{color:#675e65;margin:6px 0 26px}
+nav{flex-wrap:wrap;justify-content:start;gap:7px;margin-bottom:18px}
+button,input,#download{font:inherit;border:1px solid #d6cece;border-radius:8px;padding:8px 14px;background:white;color:inherit}
+button,summary{cursor:pointer}
+button[aria-pressed=true],#download{background:#982e41;color:white;border-color:#982e41;text-decoration:none}
+section{display:grid;grid-template-columns:minmax(0, 4fr) minmax(0, 6fr);border:1px solid #dedada;border-radius:14px;overflow:hidden;background:white}
+article,aside{padding:clamp(16px,2.4vw,32px);min-width:0}
+label{min-width:0;display:block;font-weight:600;font-size:14px}
+input{display:block;width:100%;margin:4px 0 14px;font-weight:400;font-size:16px}
+form div label{flex:1}
+aside{background:#eeebe8}
+#paper{margin:20px 0;background:white;box-shadow:0 3px 14px #4823220d}
+img,iframe{display:block;width:100%;border:0}
+img{max-height:70vh;object-fit:contain}
+iframe{height:400px}
+pre{font:13px/1.65 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;padding:16px;border-radius:6px;background:#302a32;color:#fff4ea;max-height:480px;overflow:auto}
+details,footer{margin-top:22px}
+small{letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:780px){section{grid-template-columns:100%}header,footer{font-size:13px}}
+textarea{display:block;width:100%;margin:8px 0;font:14px/1.6 monospace;padding:14px;border:0;border-radius:8px;background:#302a32;color:#fff4ea}
+.word{padding:5%;overflow:auto;max-height:70vh;font-size:14px}
+.word table{border-collapse:collapse;width:100%}
+.word td{padding:6px;border-bottom:1px solid #dedada}
+.word tr:first-child{background:#eee8e8}
+#parties p{font-size:14px;margin-bottom:12px}
