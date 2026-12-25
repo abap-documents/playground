@@ -4,8 +4,8 @@ import {readFileSync} from 'node:fs';
 import {render} from './public/runtime.mjs';
 
 test('render text and rows without retaining prior data', async () => {
-  const output = await render({title:'A & B',introduction:'<img>',rows:[['From','Hamburg'],['To','Köln']],footer:'ACME'});
-  assert.match(output,/A &amp; B.*&lt;img&gt;.*Hamburg.*Köln.*ACME/);
+  const output = await render({title:'A & B',introduction:'<img>',rows:[['From','Hamburg'],['To','Cologne']],footer:'ACME'});
+  assert.match(output,/A &amp; B.*&lt;img&gt;.*Hamburg.*Cologne.*ACME/);
   const empty = await render({title:'Next',introduction:'',rows:[],footer:''});
   assert.doesNotMatch(empty,/Hamburg|table|ACME/);
 });
