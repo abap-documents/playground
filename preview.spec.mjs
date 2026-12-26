@@ -34,3 +34,31 @@ test('Run the edited ABAP data and check the actual downloads',async ({page})=>{
     if(type==='Word') await expect(page.locator('.word')).toContainText('Buyer AB');
   }
 });
+
+test('Show Word line breaks and merged values as in the document',async ({page})=>{
+  await page.goto('/');
+  await page.getByRole('button',{name:'Word',exact:true}).click();
+  const paragraphs = page.locator('.word > p');
+  await expect(paragraphs.first()).toBeVisible();
+  // innerText as rendered: toHaveText would treat a line break like a space
+  expect(await paragraphs.first().innerText()).toBe('Example AG\nSample Road 2\n20095 Hamburg');
+  await expect(page.locator('.word')).toContainText('the following items:');
+});
+
+test('Ignore the failure of an outdated request',async ({page})=>{
+  let fail;
+  const requested = new Promise(resolve => page.route('**/examples.mjs',route => {
+    fail = () => route.abort();
+    resolve();
+  }));
+  await page.goto('/');
+  await page.getByRole('button',{name:'PDF',exact:true}).click();
+  await requested;
+  await page.getByRole('button',{name:'HTML',exact:true}).click();
+  await expect(page.locator('#status')).toHaveText('Preview');
+  const failed = page.waitForEvent('requestfailed');
+  await fail();
+  await failed;
+  await page.evaluate(() => new Promise(resolve => setTimeout(resolve,200)));
+  await expect(page.locator('#status')).toHaveText('Preview');
+});
