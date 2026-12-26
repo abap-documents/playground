@@ -5,6 +5,7 @@
 - The Word preview keeps line breaks and no longer puts a space before a merged value's punctuation.
 - A failed request that is no longer the current one leaves the status of the shown preview alone.
 - The downloaded HTML page names its language.
+- The examples run with the current samples and abap-html.
 
 ## 0.2.1
 
