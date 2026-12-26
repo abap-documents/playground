@@ -1,8 +1,8 @@
 # Document playground
 
-The HTML editor runs [abap-html](https://github.com/abap-documents/abap-html/tree/b2e59114dd8f1b4bf48eaca1b9d23cfc38dd85fc) compiled to JavaScript. Change the dispatch fields to see the ABAP call, preview the result and download an HTML file. The editor accepts data only.
+The HTML editor runs [abap-html](https://github.com/abap-documents/abap-html/tree/8dd095445caf5674d90ae69b34711754a64bf838) compiled to JavaScript. Change the dispatch fields to see the ABAP call, preview the result and download an HTML file. The editor accepts data only.
 
-[Open the playground](https://abap-documents.github.io/playground/). The PDF, DOCX, ZPL, SVG and XML tabs run [samples](https://github.com/abap-documents/samples/tree/4c398f34a4df160fc24e7b9b6621e19fead02cf8) under MIT. Edit the two ABAP string literals and run the sample. The editor accepts these two declarations only. It binds them to the shared seller and buyer data when calling the transpiled sample. The Word tab renders paragraphs and table content. The PDF uses the browser viewer. XML findings come from abap-einvoice. Use an independent validator before sending real invoices.
+[Open the playground](https://abap-documents.github.io/playground/). The PDF, DOCX, ZPL, SVG and XML tabs run [samples](https://github.com/abap-documents/samples/tree/7284ea7901a2c0b7071c36c6f15c017003d3a95e) under MIT. Edit the two ABAP string literals and run the sample. The editor accepts these two declarations only. It binds them to the shared seller and buyer data when calling the transpiled sample. The Word tab renders paragraphs and table content. The PDF uses the browser viewer. XML findings come from abap-einvoice. Use an independent validator before sending real invoices.
 
 ## Local development
 
@@ -11,10 +11,10 @@ Use Node 22 and Python 3.
 ```sh
 npm ci
 git clone https://github.com/abap-documents/abap-html.git html
-git -C html checkout b2e59114dd8f1b4bf48eaca1b9d23cfc38dd85fc
+git -C html checkout 8dd095445caf5674d90ae69b34711754a64bf838
 (cd html && npm ci && npm run auto_transpile)
 git clone https://github.com/abap-documents/samples.git samples
-git -C samples checkout 4c398f34a4df160fc24e7b9b6621e19fead02cf8
+git -C samples checkout 7284ea7901a2c0b7071c36c6f15c017003d3a95e
 (cd samples && npm ci && npm run auto_transpile)
 npm run build
 npm test
