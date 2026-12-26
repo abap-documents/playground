@@ -7,7 +7,7 @@
 - The downloaded HTML page names its language.
 - The examples run with the current samples and abap-html.
 
-Run the examples with samples 0.2.1 and its libraries, among them abap-pdf 0.11.0 and abap-einvoice 0.7.0.
+Run the examples with samples 0.2.2 and its libraries, among them abap-pdf 0.11.1 and abap-einvoice 0.7.1.
 
 ## 0.2.0
 

@@ -38,7 +38,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: abap-documents/samples
-          ref: 7284ea7901a2c0b7071c36c6f15c017003d3a95e
+          ref: 1daaaed78c843c2e5573146c70199af7444c9287
           path: samples
           persist-credentials: false
       - run: npm ci && npm run auto_transpile
