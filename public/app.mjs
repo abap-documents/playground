@@ -30,7 +30,7 @@ async function update() {
   let preview, validation;
   if (file) {
     const name = 'zabapdoc_cl_adoc_smp_' + topic;
-    get('source').href = 'https://github.com/abap-documents/samples/blob/7284ea7901a2c0b7071c36c6f15c017003d3a95e/src/' + name + '.clas.abap';
+    get('source').href = 'https://github.com/abap-documents/samples/blob/1daaaed78c843c2e5573146c70199af7444c9287/src/' + name + '.clas.abap';
     get('code').textContent = 'DATA(result) = ' + name + '=>' + (type === 'SVG' ? 'svg' : 'run') + '( ).';
     const input = parties.elements.values.value.trim();
     const match = /^DATA\(seller\)\s*=\s*`([^`\r\n]{1,22})`\.\s*DATA\(buyer\)\s*=\s*`([^`\r\n]{1,22})`\.$/i.exec(input);
