@@ -30,7 +30,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: abap-documents/abap-html
-          ref: 4f11bbef75eb1bea31e1163774cfc047bb4e33d9
+          ref: b2e59114dd8f1b4bf48eaca1b9d23cfc38dd85fc
           path: html
           persist-credentials: false
       - run: npm ci && npm run auto_transpile
@@ -38,7 +38,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: abap-documents/samples
-          ref: d3472dc8dd19c7a36ad420e86aa03e5939ef9a72
+          ref: 4c398f34a4df160fc24e7b9b6621e19fead02cf8
           path: samples
           persist-credentials: false
       - run: npm ci && npm run auto_transpile
