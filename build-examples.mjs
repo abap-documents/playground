@@ -23,5 +23,5 @@ await build({
 const licenses=['open-abap-core.LICENSE','samples/LICENSE','html/LICENSE','public/runtime-license.txt'];
 for (const name of ['buffer','base64-js','ieee754','fflate']) licenses.push('node_modules/'+name+'/LICENSE');
 for (const name of ['abap-chart','abap-docx','abap-label','abap-pdf','abap-einvoice'])
-  for (const file of ['LICENSE','LICENSES-THIRD-PARTY.txt']) licenses.push('samples/node/upstream/'+name+'/'+file);
+  for (const file of ['LICENSE','LICENSES-THIRD-PARTY.txt']) licenses.push('samples/deps/'+name+'/'+file);
 fs.writeFileSync('public/notices.txt',licenses.map(f=>f+'\n'+fs.readFileSync(f,'utf8')).join('\n\n'));
