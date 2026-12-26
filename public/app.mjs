@@ -3,10 +3,10 @@ const get = id => document.getElementById(id);
 const form = get('inputs');
 const files = [
   ['HTML','Dispatch email'],
-  ['PDF','Business letter','letter','letter.pdf','letter.png'],
-  ['Word','Order confirmation','docx','docx.docx','docx.png'],
-  ['ZPL','Shipping label','label','label.zpl','label-preview.svg'],
-  ['SVG','Quarterly revenue','chart','chart-svg.svg','chart-svg.svg'],
+  ['PDF','Business letter','letter','letter.pdf'],
+  ['Word','Order confirmation','docx','docx.docx'],
+  ['ZPL','Shipping label','label','label.zpl'],
+  ['SVG','Quarterly revenue','chart','chart-svg.svg'],
   ['XML','E-invoice','einv','einv.xml']
 ];
 let active, url, imageURL, revision = 0;
@@ -16,7 +16,7 @@ const types = {PDF:'application/pdf',Word:'application/vnd.openxmlformats-office
 const literal = value => '`' + value.replaceAll('`','``') + '`';
 async function update() {
   const request = ++revision;
-  const [type,title,topic,file,image] = active;
+  const [type,title,topic,file] = active;
   if (imageURL) URL.revokeObjectURL(imageURL);
   parties.hidden = !file;
   if (url) URL.revokeObjectURL(url);
@@ -70,13 +70,14 @@ async function update() {
           preview.append(table);
         } else if(child.localName === 'p') {
           const paragraph = document.createElement('p');
-          paragraph.textContent = Array.from(child.getElementsByTagNameNS(ns,'t'), t=>t.textContent).join(' ');
+          const parts = Array.from(child.getElementsByTagNameNS(ns,'r')).flatMap(run => Array.from(run.children));
+          paragraph.textContent = parts.map(el => ({t:el.textContent,br:'\n',tab:'\t'})[el.localName] ?? '').join('');
           preview.append(paragraph);
         }
       }
     } else {
       preview = document.createElement('pre');
-      validation = 'ABAP checks · ' + result.findings.length + ' findings';
+      validation = 'ABAP checks · ' + result.findings.length + (result.findings.length === 1 ? ' finding' : ' findings');
       preview.textContent = [...result.findings,result.preview].join('\n');
     }
   } else {
@@ -93,7 +94,7 @@ async function update() {
     ].join('\n');
     const fragment = await render(data);
     if (request !== revision) return;
-    const html = '<!doctype html><meta charset="utf-8"><title>Dispatch</title><body style="margin:7%">' + fragment;
+    const html = '<!doctype html><html lang="en"><meta charset="utf-8"><title>Dispatch</title><body style="margin:7%">' + fragment;
     preview = document.createElement('iframe');
     preview.setAttribute('sandbox','');
     preview.title = title;
@@ -108,7 +109,11 @@ async function update() {
   get('status').textContent = validation || (type === 'Word' ? 'Content preview' : 'Preview');
 }
 function refresh() {
-  update().catch(() => { get('status').textContent = 'Could not load preview. Try again.'; });
+  const request = revision + 1;
+  update().catch(() => {
+    // a failure of an outdated request says nothing about the preview now shown
+    if (request === revision) get('status').textContent = 'Could not load preview. Try again.';
+  });
 }
 for (const item of files) {
   const button = document.createElement('button');

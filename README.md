@@ -25,8 +25,8 @@ python3 -m http.server 4182 --bind 127.0.0.1 --directory public
 
 Open http://127.0.0.1:4182/. The workflow builds on pull requests and publishes public/ on pushes to main when the repository uses GitHub Actions for Pages. The MIT notice for the bundled ABAP runtime is in public/runtime-license.txt.
 
-## 0.2.0
+## Versions
 
-Align the interactive HTML renderer and five sample formats with abap-html 0.3.0 and samples 0.2.0.
+The commits of abap-html and samples are named in .github/upstream.json, the workflow, public/app.mjs and this file. Change them together: `npm test` compares them. [CHANGELOG.md](CHANGELOG.md) lists the library versions behind each update.
 
-Use the source link in each tab to inspect the exact ABAP revision used for the live examples. The bundled reference files are static examples.
+Use the source link in each tab to inspect the exact ABAP revision used for the live examples. The files in public/files are static examples.

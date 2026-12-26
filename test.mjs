@@ -20,8 +20,11 @@ test('deployed source links match workflow inputs', () => {
   const versions=JSON.parse(readFileSync('.github/upstream.json'));
   const deploy=readFileSync('.github/workflows/deploy.yml','utf8');
   const app=readFileSync('public/app.mjs','utf8');
+  const readme=readFileSync('README.md','utf8');
   for(const [repo,commit] of Object.entries(versions)){
     assert.ok(app.includes('/'+repo+'/blob/'+commit+'/src/'));
     assert.ok(deploy.includes('ref: '+commit));
+    assert.ok(readme.includes('/'+repo+'/tree/'+commit));
+    assert.ok(readme.includes('git -C '+repo.replace('abap-','')+' checkout '+commit));
   }
 });

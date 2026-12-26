@@ -1,5 +1,12 @@
 {
+  "name": "document-playground",
   "private": true,
+  "description": "Browser playground for the abap-documents libraries",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "build": "esbuild runtime.mjs --bundle --platform=browser --format=esm --minify --keep-names --outfile=public/runtime.mjs && node build-examples.mjs",
     "test": "node --test test.mjs"
