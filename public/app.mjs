@@ -30,7 +30,7 @@ async function update() {
   let preview, validation;
   if (file) {
     const name = 'zabapdoc_cl_adoc_smp_' + topic;
-    get('source').href = 'https://github.com/abap-documents/samples/blob/4c398f34a4df160fc24e7b9b6621e19fead02cf8/src/' + name + '.clas.abap';
+    get('source').href = 'https://github.com/abap-documents/samples/blob/7284ea7901a2c0b7071c36c6f15c017003d3a95e/src/' + name + '.clas.abap';
     get('code').textContent = 'DATA(result) = ' + name + '=>' + (type === 'SVG' ? 'svg' : 'run') + '( ).';
     const input = parties.elements.values.value.trim();
     const match = /^DATA\(seller\)\s*=\s*`([^`\r\n]{1,22})`\.\s*DATA\(buyer\)\s*=\s*`([^`\r\n]{1,22})`\.$/i.exec(input);
@@ -83,7 +83,7 @@ async function update() {
   } else {
     const data = Object.fromEntries(new FormData(form));
     data.rows = [['From',data.origin],['To',data.destination]];
-    get('source').href = 'https://github.com/abap-documents/abap-html/blob/b2e59114dd8f1b4bf48eaca1b9d23cfc38dd85fc/src/zabapdoc_cl_adoc_html.clas.abap';
+    get('source').href = 'https://github.com/abap-documents/abap-html/blob/8dd095445caf5674d90ae69b34711754a64bf838/src/zabapdoc_cl_adoc_html.clas.abap';
     get('code').textContent = [
       'DATA(html) = zabapdoc_cl_adoc_html=>report(',
       '  title = ' + literal(data.title),
