@@ -13,6 +13,8 @@ let active, url, imageURL, revision = 0;
 const parties = get('parties');
 let queue = Promise.resolve();
 const types = {PDF:'application/pdf',Word:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',ZPL:'text/plain',SVG:'image/svg+xml',XML:'application/xml'};
+// the standard fonts of a PDF hold the characters of Windows-1252, abap-pdf prints any other as ?
+const latin = new Set(new TextDecoder('windows-1252').decode(Uint8Array.from({length:224},(_,i) => i + 32)));
 const literal = value => '`' + value.replaceAll('`','``') + '`';
 async function update() {
   const request = ++revision;
@@ -51,6 +53,8 @@ async function update() {
       preview.title = title;
       preview.src = url;
       preview.style.height = '70vh';
+      const missing = [...new Set(match[1] + match[2])].filter(char => !latin.has(char));
+      if (missing.length) validation = 'Preview · the font of this sample has no ' + missing.join(', ') + ': printed as ?';
     } else if (type === 'ZPL' || type === 'SVG') {
       preview = document.createElement('img');
       preview.src = imageURL = URL.createObjectURL(new Blob([result.preview],{type:'image/svg+xml'}));
