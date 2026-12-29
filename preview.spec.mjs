@@ -62,3 +62,16 @@ test('Ignore the failure of an outdated request',async ({page})=>{
   await page.evaluate(() => new Promise(resolve => setTimeout(resolve,200)));
   await expect(page.locator('#status')).toHaveText('Preview');
 });
+
+test('Say which characters the font of the letter does not have',async ({page})=>{
+  await page.goto('/');
+  await page.getByRole('button',{name:'PDF',exact:true}).click();
+  await expect(page.locator('#status')).toHaveText('Preview');
+  await page.locator('textarea').fill('DATA(seller) = `Müller – Straße €`.\nDATA(buyer) = `Łódź 株`.');
+  await page.getByText('Run sample').click();
+  await expect(page.locator('#status')).toHaveText('Preview · the font of this sample has no Ł, ź, 株: printed as ?');
+  // the other formats write them as they are
+  await page.getByRole('button',{name:'XML',exact:true}).click();
+  await expect(page.locator('#paper')).toContainText('Łódź 株');
+  await expect(page.locator('#status')).toHaveText(/^ABAP checks · \d+ findings?$/);
+});
